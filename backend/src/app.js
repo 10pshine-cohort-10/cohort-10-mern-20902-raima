@@ -9,12 +9,12 @@ import { HttpError, errorHandler } from './errors.js';
 
 const app = express();
 app.disable('x-powered-by');
-app.use(pinoHttp({ logger, redact: ['req.headers.cookie', 'res.headers["set-cookie"]'] }));
+app.use(pinoHttp({ logger, redact: ['req.headers.cookie', 'req.headers.authorization', 'res.headers["set-cookie"]'] }));
 app.use(express.json({ limit: '100kb' }));
 app.use(cookieParser());
 
 const cookie = { httpOnly: true, sameSite: 'strict', secure: process.env.NODE_ENV === 'production' };
-const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 50 });
+const limiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 50, message: { message: 'Too many attempts. Please try again in 15 minutes.' } });
 
 function startSession(res, user, status) {
   const token = jwt.sign({ sub: user.id }, process.env.JWT_SECRET, { expiresIn: '1d' });
@@ -24,7 +24,7 @@ function startSession(res, user, status) {
 
 function auth(req, res, next) {
   try {
-    req.userId = jwt.verify(req.cookies.token, process.env.JWT_SECRET).sub;
+    req.userId = jwt.verify(req.cookies.token, process.env.JWT_SECRET, { algorithms: ['HS256'] }).sub;
   } catch {
     throw new HttpError(401, 'Please log in');
   }

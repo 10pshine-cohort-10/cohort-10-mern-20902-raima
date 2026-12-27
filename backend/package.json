@@ -1,4 +1,37 @@
-{"name":"notes-backend","version":"1.0.0","type":"module",
-"scripts":{"dev":"nodemon src/server.js","start":"node src/server.js","test":"c8 --reporter=lcov --reporter=text mocha --timeout 60000"},
-"dependencies":{"bcryptjs":"^3.0.2","cookie-parser":"^1.4.7","dotenv":"^16.4.7","express":"^5.1.0","express-rate-limit":"^7.5.0","jsonwebtoken":"^9.0.2","mongoose":"^8.9.0","pino":"^9.6.0","pino-http":"^10.4.0","sanitize-html":"^2.14.0"},
-"devDependencies":{"c8":"^10.1.3","chai":"^5.1.2","mocha":"^11.0.1","nodemon":"^3.1.9","supertest":"^7.0.0"}}
+{
+  "name": "notes-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "test": "c8 --reporter=lcov --reporter=text mocha --timeout 60000"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^9.12.0",
+    "pino": "^9.6.0",
+    "pino-http": "^10.4.0",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "c8": "^10.1.3",
+    "chai": "^5.1.2",
+    "mocha": "^11.0.1",
+    "nodemon": "^3.1.9",
+    "supertest": "^7.0.0",
+    "mongodb-memory-server": "^11.0.0"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "mongodb": "^7.9.1",
+    "serialize-javascript": "^7.0.5"
+  }
+}

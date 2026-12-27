@@ -45,6 +45,6 @@ export const notes = {
   get: async (userId, _id) => found(await Note.findOne({ _id, userId })),
   create: (userId, body) => Note.create({ ...clean(body), userId }),
   update: async (userId, _id, body) =>
-    found(await Note.findOneAndUpdate({ _id, userId }, clean(body), { new: true, runValidators: true })),
+    found(await Note.findOneAndUpdate({ _id, userId }, clean(body), { returnDocument: 'after', runValidators: true })),
   remove: async (userId, _id) => found(await Note.findOneAndDelete({ _id, userId })),
 };
